@@ -5,6 +5,16 @@ All notable changes to ARCUIComponents will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **`ARCWelcomeView` no longer clips its hero on short screens.** When the hero, title, subtitle and
+  both buttons do not fit vertically (iPhone Duo outer display in landscape, iPhone landscape,
+  accessibility text sizes), the screen now scrolls instead of cutting off the top of the app icon.
+  Tall screens keep the original layout
+  ([#122](https://github.com/arclabs-studio/ARCUIComponents/pull/122)).
+
 ## [1.5.0] - 2026-11-06
 
 ### Added
