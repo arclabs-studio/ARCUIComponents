@@ -84,6 +84,7 @@ public struct ARCTabView<TabItem: ARCTabItem, Content: View, SearchContent: View
 
     @Binding private var selection: TabItem
     private let sidebarAdaptable: Bool
+    private let defaultTabBarPlacement: ARCTabBarPlacement?
     private let searchValue: TabItem?
     private let content: (TabItem) -> Content
     private let searchContent: SearchContent?
@@ -95,12 +96,16 @@ public struct ARCTabView<TabItem: ARCTabItem, Content: View, SearchContent: View
     /// - Parameters:
     ///   - selection: Binding to the currently selected tab
     ///   - sidebarAdaptable: Use sidebar style on iPad (default: `false`)
+    ///   - defaultTabBarPlacement: Where the tabs go by default on iOS 27 or later. Needs
+    ///     `sidebarAdaptable: true`. `nil` (default) leaves the system default.
     ///   - content: View builder for each tab's content
     public init(selection: Binding<TabItem>,
                 sidebarAdaptable: Bool = false,
+                defaultTabBarPlacement: ARCTabBarPlacement? = nil,
                 @ViewBuilder content: @escaping (TabItem) -> Content) where SearchContent == Never {
         _selection = selection
         self.sidebarAdaptable = sidebarAdaptable
+        self.defaultTabBarPlacement = defaultTabBarPlacement
         searchValue = nil
         self.content = content
         searchContent = nil
@@ -126,15 +131,19 @@ public struct ARCTabView<TabItem: ARCTabItem, Content: View, SearchContent: View
     ///   - selection: Binding to the currently selected tab
     ///   - searchValue: The tab value that represents the search tab
     ///   - sidebarAdaptable: Use sidebar style on iPad (default: `false`)
+    ///   - defaultTabBarPlacement: Where the tabs go by default on iOS 27 or later. Needs
+    ///     `sidebarAdaptable: true`. `nil` (default) leaves the system default.
     ///   - content: View builder for each tab's content
     ///   - search: View builder for search tab content
     public init(selection: Binding<TabItem>,
                 searchValue: TabItem,
                 sidebarAdaptable: Bool = false,
+                defaultTabBarPlacement: ARCTabBarPlacement? = nil,
                 @ViewBuilder content: @escaping (TabItem) -> Content,
                 @ViewBuilder search: () -> SearchContent) {
         _selection = selection
         self.sidebarAdaptable = sidebarAdaptable
+        self.defaultTabBarPlacement = defaultTabBarPlacement
         self.searchValue = searchValue
         self.content = content
         searchContent = search()
@@ -154,7 +163,8 @@ public struct ARCTabView<TabItem: ARCTabItem, Content: View, SearchContent: View
                 }
             }
         }
-        .modifier(TabViewStyleModifier(sidebarAdaptable: sidebarAdaptable))
+        .modifier(TabViewStyleModifier(sidebarAdaptable: sidebarAdaptable,
+                                       defaultTabBarPlacement: defaultTabBarPlacement))
     }
 
     @TabContentBuilder<TabItem> private func tabContent(for tab: TabItem) -> some TabContent<TabItem> {
@@ -175,12 +185,25 @@ public struct ARCTabView<TabItem: ARCTabItem, Content: View, SearchContent: View
 
 @available(iOS 18.0, macOS 15.0, *) private struct TabViewStyleModifier: ViewModifier {
     let sidebarAdaptable: Bool
+    let defaultTabBarPlacement: ARCTabBarPlacement?
 
     func body(content: Content) -> some View {
         if sidebarAdaptable {
-            content.tabViewStyle(.sidebarAdaptable)
+            placed(content.tabViewStyle(.sidebarAdaptable))
         } else {
             content
+        }
+    }
+
+    @ViewBuilder private func placed(_ view: some View) -> some View {
+        if #available(iOS 27.0, macOS 27.0, *) {
+            if let defaultTabBarPlacement {
+                view.defaultTabBarPlacement(defaultTabBarPlacement.adaptablePlacement)
+            } else {
+                view
+            }
+        } else {
+            view
         }
     }
 }
@@ -248,6 +271,19 @@ public struct ARCTabView<TabItem: ARCTabItem, Content: View, SearchContent: View
 #Preview("Sidebar Adaptable") {
     @Previewable @State var tab: PreviewTab = .home
     ARCTabView(selection: $tab, sidebarAdaptable: true) { tab in
+        NavigationStack {
+            Text(tab.title)
+                .navigationTitle(tab.title)
+        }
+    }
+}
+
+@available(iOS 18.0, macOS 15.0, *)
+#Preview("Sidebar Placement") {
+    @Previewable @State var tab: PreviewTab = .home
+    ARCTabView(selection: $tab,
+               sidebarAdaptable: true,
+               defaultTabBarPlacement: .sidebar) { tab in
         NavigationStack {
             Text(tab.title)
                 .navigationTitle(tab.title)
