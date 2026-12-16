@@ -13,8 +13,10 @@ import SwiftUI
 /// On earlier versions the tab view keeps its default placement.
 ///
 /// On iPhone, `.sidebarAdaptable` alone shows a bottom tab bar on every width.
-/// ``sidebar`` opts into a sidebar where the window is wide enough, such as the
-/// inner display of a foldable iPhone, and keeps the tab bar on narrow widths.
+/// ``sidebar`` asks for a sidebar instead, for example on the inner display of a
+/// foldable iPhone. The system makes the final choice.
+///
+/// The placement has no effect on iPadOS, where the tab bar adapts on its own.
 public enum ARCTabBarPlacement: Sendable {
     /// Lets the system pick the placement.
     case automatic
