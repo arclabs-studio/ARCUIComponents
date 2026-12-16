@@ -196,6 +196,8 @@ public struct ARCTabView<TabItem: ARCTabItem, Content: View, SearchContent: View
     }
 
     @ViewBuilder private func placed(_ view: some View) -> some View {
+        // `defaultTabBarPlacement(_:)` ships in the iOS 27 SDK (Swift 6.4); older toolchains compile it out.
+        #if compiler(>=6.4)
         if #available(iOS 27.0, macOS 27.0, *) {
             if let defaultTabBarPlacement {
                 view.defaultTabBarPlacement(defaultTabBarPlacement.adaptablePlacement)
@@ -205,6 +207,9 @@ public struct ARCTabView<TabItem: ARCTabItem, Content: View, SearchContent: View
         } else {
             view
         }
+        #else
+        view
+        #endif
     }
 }
 
