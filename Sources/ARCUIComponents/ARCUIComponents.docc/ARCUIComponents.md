@@ -102,6 +102,12 @@ Each component is crafted to match Apple's design language as seen in their flag
 - ``ARCTextFieldConfiguration``
 - ``ARCTextFieldValidation``
 
+### ARCTabView
+
+- ``ARCTabView``
+- ``ARCTabItem``
+- ``ARCTabBarPlacement``
+
 ### ThematicArtwork
 
 - ``ARCThemedArtworkView``
