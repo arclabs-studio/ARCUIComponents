@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`defaultTabBarPlacement` on `ARCTabView`.** A new `ARCTabBarPlacement` (`.automatic`, `.tabBar`,
+  `.sidebar`) passed as `ARCTabView(selection:sidebarAdaptable:defaultTabBarPlacement:)`. With
+  `sidebarAdaptable: true` on iOS 27 or later it maps to SwiftUI's `defaultTabBarPlacement(_:)`, so
+  `.sidebar` asks for a sidebar on iPhone, for example on the inner display of iPhone Duo. The system
+  makes the final choice. `nil` (the default) and earlier OS versions keep today's behaviour. The
+  placement has no effect on iPadOS, where the tab bar adapts on its own. macOS has no adaptable
+  sidebar placement, so `.sidebar` falls back to `.automatic` there.
+
 ### Fixed
 
 - **`ARCWelcomeView` no longer clips its hero on short screens.** When the hero, title, subtitle and
