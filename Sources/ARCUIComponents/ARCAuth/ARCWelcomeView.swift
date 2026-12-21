@@ -66,11 +66,25 @@ import SwiftUI
     // MARK: View
 
     public var body: some View {
-        VStack(spacing: 0) {
-            Spacer()
-            brandingSection
-            Spacer()
-            ctaSection
+        // Short containers (iPhone landscape, iPhone Duo outer display, AX sizes)
+        // cannot fit the hero plus both CTAs: fall back to a scrolling stack
+        // instead of clipping the hero.
+        ViewThatFits(in: .vertical) {
+            VStack(spacing: 0) {
+                Spacer()
+                brandingSection
+                Spacer()
+                ctaSection
+            }
+
+            ScrollView {
+                VStack(spacing: .arcSpacingXLarge) {
+                    brandingSection
+                    ctaSection
+                }
+                .padding(.top, .arcSpacingXLarge)
+            }
+            .scrollBounceBehavior(.basedOnSize)
         }
     }
 }
@@ -149,4 +163,16 @@ import SwiftUI
                        onSignUp: {})
     }
     .preferredColorScheme(.light)
+}
+
+// 678 × 466 pt mimics the iPhone Duo outer display in landscape; a 180 pt hero is what FavRes ships.
+#Preview("Welcome - Short Height", traits: .fixedLayout(width: 678, height: 466)) {
+    NavigationStack {
+        ARCWelcomeView(configuration: ARCAuthConfiguration(appIcon: "fork.knife.circle.fill",
+                                                           appName: "FavRes",
+                                                           appSubtitle: "Your favourite restaurants",
+                                                           heroIconSize: 180),
+                       onSignIn: {},
+                       onSignUp: {})
+    }
 }
