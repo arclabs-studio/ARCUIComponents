@@ -18,6 +18,7 @@ import SwiftUI
     @State private var selectedTab: DemoAppTab = .home
     @State private var showSearchTab = true
     @State private var sidebarAdaptable = false
+    @State private var tabBarPlacement: ARCTabBarPlacement?
     @State private var isFullScreenDemo = false
 
     // MARK: - Body
@@ -42,12 +43,24 @@ import SwiftUI
             // Sidebar Adaptable Toggle
             Toggle("Sidebar Adaptable (iPad)", isOn: $sidebarAdaptable)
 
+            // Default Tab Bar Placement Picker
+            Picker("Default Placement", selection: $tabBarPlacement) {
+                Text("System Default").tag(ARCTabBarPlacement?.none)
+                Text("Automatic").tag(ARCTabBarPlacement?.some(.automatic))
+                Text("Tab Bar").tag(ARCTabBarPlacement?.some(.tabBar))
+                Text("Sidebar").tag(ARCTabBarPlacement?.some(.sidebar))
+            }
+            .disabled(!sidebarAdaptable)
+
             // Search Tab Toggle
             Toggle("Show Search Tab", isOn: $showSearchTab)
         } header: {
             Text("Configuration")
         } footer: {
-            Text("Sidebar adaptable uses sidebar style on iPad. Search uses TabRole.search.")
+            Text("""
+            Sidebar adaptable uses sidebar style on iPad. On iOS 27, Default Placement can ask for a \
+            sidebar on iPhone, such as the inner display of iPhone Duo. Search uses TabRole.search.
+            """)
         }
     }
 
@@ -95,14 +108,16 @@ import SwiftUI
         if showSearchTab {
             ARCTabView(selection: $selectedTab,
                        searchValue: .search,
-                       sidebarAdaptable: sidebarAdaptable) { tab in
+                       sidebarAdaptable: sidebarAdaptable,
+                       defaultTabBarPlacement: tabBarPlacement) { tab in
                 TabContentView(tab: tab)
             } search: {
                 SearchContentView()
             }
         } else {
             ARCTabView(selection: $selectedTab,
-                       sidebarAdaptable: sidebarAdaptable) { tab in
+                       sidebarAdaptable: sidebarAdaptable,
+                       defaultTabBarPlacement: tabBarPlacement) { tab in
                 TabContentView(tab: tab)
             }
         }
@@ -113,14 +128,16 @@ import SwiftUI
             if showSearchTab {
                 ARCTabView(selection: $selectedTab,
                            searchValue: .search,
-                           sidebarAdaptable: sidebarAdaptable) { tab in
+                           sidebarAdaptable: sidebarAdaptable,
+                           defaultTabBarPlacement: tabBarPlacement) { tab in
                     FullScreenTabContent(tab: tab)
                 } search: {
                     FullScreenSearchContent()
                 }
             } else {
                 ARCTabView(selection: $selectedTab,
-                           sidebarAdaptable: sidebarAdaptable) { tab in
+                           sidebarAdaptable: sidebarAdaptable,
+                           defaultTabBarPlacement: tabBarPlacement) { tab in
                     FullScreenTabContent(tab: tab)
                 }
             }

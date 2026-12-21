@@ -33,6 +33,7 @@ ARCUIComponents provides beautifully designed, reusable UI components that feel 
 - ``ARCMenuItem``
 - ``ARCListCardConfiguration``
 - ``ARCEmptyStateConfiguration``
+- ``ARCTabBarPlacement``
 
 ### Visual Effects
 
