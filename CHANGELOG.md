@@ -17,6 +17,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   placement has no effect on iPadOS, where the tab bar adapts on its own. macOS has no adaptable
   sidebar placement, so `.sidebar` falls back to `.automatic` there.
 
+### Fixed
+
+- **`ARCWelcomeView` no longer clips its hero on short screens.** When the hero, title, subtitle and
+  both buttons do not fit vertically (iPhone Duo outer display in landscape, iPhone landscape,
+  accessibility text sizes), the screen now scrolls instead of cutting off the top of the app icon.
+  Tall screens keep the original layout
+  ([#122](https://github.com/arclabs-studio/ARCUIComponents/pull/122)).
+
 ## [1.5.0] - 2026-11-06
 
 ### Added
