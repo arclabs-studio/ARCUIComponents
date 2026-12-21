@@ -5,7 +5,7 @@ All notable changes to ARCUIComponents will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.6.0] - 2026-12-21
 
 ### Added
 
@@ -15,7 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `.sidebar` asks for a sidebar on iPhone, for example on the inner display of iPhone Duo. The system
   makes the final choice. `nil` (the default) and earlier OS versions keep today's behaviour. The
   placement has no effect on iPadOS, where the tab bar adapts on its own. macOS has no adaptable
-  sidebar placement, so `.sidebar` falls back to `.automatic` there.
+  sidebar placement, so `.sidebar` falls back to `.automatic` there. The demo app's ARCTabView screen
+  has a Default Placement picker, and the README and DocC topics cover the new type
+  ([#123](https://github.com/arclabs-studio/ARCUIComponents/pull/123),
+  [#124](https://github.com/arclabs-studio/ARCUIComponents/pull/124)).
 
 ### Fixed
 
