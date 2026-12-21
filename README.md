@@ -299,6 +299,23 @@ NavigationStack {
 )
 ```
 
+#### Tab View
+
+`ARCTabView` builds a native `TabView` from an `ARCTabItem` enum. With
+`sidebarAdaptable: true`, pass `defaultTabBarPlacement` to choose where the tabs go by default on
+iOS 27 or later. `.sidebar` asks for a sidebar on iPhone, for example on the inner display of
+iPhone Duo. The system makes the final choice, and the placement has no effect on iPadOS.
+
+```swift
+@State private var selectedTab: AppTab = .home
+
+ARCTabView(selection: $selectedTab,
+           sidebarAdaptable: true,
+           defaultTabBarPlacement: .sidebar) { tab in
+    TabRootView(tab: tab)
+}
+```
+
 ---
 
 ## 🎨 Customization Examples
@@ -506,7 +523,8 @@ Sources/ARCUIComponents/
 ├── Navigation/               # Navigation components
 │   └── ARCTabView/
 │       ├── ARCTabView.swift
-│       └── ARCTabItem.swift
+│       ├── ARCTabItem.swift
+│       └── ARCTabBarPlacement.swift
 ├── ARCPhoto/                 # Shared photo display model
 │   └── ARCPhotoItem.swift
 ├── ARCPhotoThumbnail/        # Compressed thumbnail component
